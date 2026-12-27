@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Spot Scan</title>
+<meta name="claude:search" content="A free scan for small business owners and people about to open a business. Ten quick questions rank five pressure points (cash and margins, customers, people, AI and automation, owner bottleneck) on a radar map, then five calculators put a dollar figure on each and a 13 week cash stress test shows when money runs short. It ends with a paste ready AI prompt and the next step. Also called a business health check or small business blind spot finder.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FAF8F3"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url("source-serif-4-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:italic;font-display:swap;src:url("source-serif-4-latin-700-italic.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-style:normal;font-display:swap;src:url("source-sans-3-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:500;font-style:normal;font-display:swap;src:url("source-sans-3-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-style:normal;font-display:swap;src:url("source-sans-3-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url("ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url("ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
+</style>
+<style>
+/* Plan: survey sheet. Cool paper with a faint grid, ink navy text, one signal vermilion reserved for blind spots. Display face is a condensed stencil style, numbers are mono. */
+:root{
+  --paper:#F3F6F8; --paper2:#E6ECF0; --card:#FFFFFF; --ink:#0F1E2B; --muted:#4B5D6C; --line:#C6D1D9; --grid:#E3E9ED;
+  --signal:#C23A1E; --signal-soft:#F8E0DA; --steel:#1F4E79; --steel-soft:#DDE9F3; --ok:#1E7448; --ok-soft:#DCEFE4; --warn:#8F5B0E; --warn-soft:#F5E6C9;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0B1620; --paper2:#122431; --card:#14232F; --ink:#E8EEF2; --muted:#9CAEBB; --line:#2A3F4E; --grid:#122230;
+  --signal:#FF7B5C; --signal-soft:#3E2019; --steel:#86B6E6; --steel-soft:#183049; --ok:#5CC48B; --ok-soft:#173A29; --warn:#E5B060; --warn-soft:#3A2D14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B1620; --paper2:#122431; --card:#14232F; --ink:#E8EEF2; --muted:#9CAEBB; --line:#2A3F4E; --grid:#122230;
+  --signal:#FF7B5C; --signal-soft:#3E2019; --steel:#86B6E6; --steel-soft:#183049; --ok:#5CC48B; --ok-soft:#173A29; --warn:#E5B060; --warn-soft:#3A2D14; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:16px/1.55 var(--body);padding:0 max(16px,env(safe-area-inset-left,0px)) 64px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1.02;text-wrap:balance}
+p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--steel)}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.wrap{max-width:820px;margin:0 auto}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+</style>
+<style>:root,:root:not([data-theme="dark"]),:root[data-theme="light"],:root[data-theme="dark"]{
+--paper:#FAF8F3;--paper2:#EFEBE1;--card:#FFFFFF;--ink:#1D2A22;--muted:#5A675E;--line:#D9D3C4;--grid:#FAF8F3;
+--signal:#1F6B45;--signal-soft:#DDEEE3;--steel:#2E5E8C;--steel-soft:#E1ECF6;--ok:#1F6B45;--ok-soft:#DDEEE3;--warn:#8F5B0E;--warn-soft:#F5E6C9;
+--display:"Source Serif 4",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
+body{background-image:none}h1,h2,h3{text-transform:none;letter-spacing:-.01em;font-weight:700}.hero h1{font-size:clamp(38px,9vw,66px)}
+.step,.nx,.calc,.rk{border-radius:14px}.btn{border-radius:99px;background:var(--signal);border-color:var(--signal);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.seg input:checked+label{background:var(--signal);border-color:var(--signal);color:#fff}.opts input:checked+label{background:var(--signal-soft);border-color:var(--signal)}
+.hero h1 em{color:var(--signal);font-style:italic}.calc summary,details.dsrc>summary{text-transform:none;font-size:20px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding:18px 0 6px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:18px 0 22px}
+.hero h1{font-size:clamp(44px,11vw,84px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero p.lead{font-size:18px;max-width:58ch;margin-top:14px}
+.priv{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--steel);border-radius:6px;padding:10px 14px;margin-top:14px;font-size:14px;max-width:62ch}
+</style>
+<header>
+  <div class="top"><span>The Double-U Method by Russell Moss</span><span>Free. No sign up.</span></div>
+  <div class="hero">
+    <h1>Find the blind spot <em>before it costs you.</em></h1>
+    <p class="lead">Ten questions rank five pressure points in your business. Five calculators put a dollar figure on each one, and a 13 week stress test shows when cash runs short. You leave with a same day action and a prompt to paste into your own AI.</p>
+    <div class="priv"><span aria-hidden="true">&#9679;</span><span>Everything you type stays in this page. Nothing is sent, saved, or tracked. Close the tab and it is gone.</span></div>
+  </div>
+</header>
+
+<style>
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.step>.sh{display:flex;gap:12px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}
+.step .num{font-family:var(--mono);font-size:13px;color:var(--signal);font-weight:500}
+.step h2{font-size:30px;font-weight:800}
+.step .sub{color:var(--muted);font-size:14px;flex-basis:100%}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px;display:flex;align-items:center;background:var(--paper)}
+.seg input:checked+label{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:600}
+.seg input:focus-visible+label{outline:3px solid var(--steel);outline-offset:2px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld>label,.lab{font-size:13px;font-weight:600}
+.fld small{color:var(--muted);font-size:12px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--steel)}
+input[type=text],select,textarea{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+textarea{resize:vertical;font-family:var(--mono);font-size:13px;line-height:1.5}
+@media (max-width:620px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="step" aria-labelledby="h-setup">
+  <div class="sh"><span class="num">00</span><h2 id="h-setup">Where you are</h2></div>
+  <div class="lab" id="lab-stage">Your stage</div>
+  <div class="seg" role="radiogroup" aria-labelledby="lab-stage">
+    <input type="radio" name="stage" id="st-open" value="open" checked><label for="st-open">Already open</label>
+    <input type="radio" name="stage" id="st-start" value="start"><label for="st-start">About to open</label>
+  </div>
+  <label class="chk" for="vet"><input type="checkbox" id="vet"> I am a veteran or military spouse</label>
+  <div class="row2" style="margin-top:6px">
+    <div class="fld"><label for="biz">What you sell, and to whom</label><input type="text" id="biz" maxlength="120" placeholder="Example: lawn care for homeowners" autocomplete="off"><small>One line, no names. It goes into your AI prompt.</small></div>
+    <div class="fld"><label for="rev">Yearly revenue</label><select id="rev"><option value="">Choose one</option><option value="under">Under $500K</option><option value="band">$500K to $5M</option><option value="over">Over $5M</option></select><small>Used only to pick your next step.</small></div>
+  </div>
+</section>
+
+<style>
+.q{border:0;padding:0;margin:0 0 18px}
+.q legend{font-weight:600;padding:0;margin-bottom:8px;font-size:16px}
+.q .tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:2px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:var(--paper);min-height:44px;display:flex;align-items:center;font-size:15px;line-height:1.3}
+.opts input:checked+label{border-color:var(--signal);background:var(--signal-soft);font-weight:600}
+.opts input:focus-visible+label{outline:3px solid var(--steel);outline-offset:2px}
+.opts label:hover{border-color:var(--ink)}
+.prog{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:14px}
+.prog .tr{flex:1;height:6px;background:var(--paper2);border-radius:99px;overflow:hidden}
+.prog .tr i{display:block;height:100%;background:var(--signal);width:0;transition:width .2s}
+@media (max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="step" aria-labelledby="h-read">
+  <div class="sh"><span class="num">01</span><h2 id="h-read">Quick read</h2><span class="sub">Answer by gut. Two questions for each of the five pressure points. "Not sure" counts as a signal, because you cannot fix what you cannot see.</span></div>
+  <div class="prog" role="status"><span id="progtxt">0 of 10 answered</span><div class="tr"><i id="progbar"></i></div></div>
+  <div id="questions"></div>
+</section>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.radarbox{position:relative}
+.radarbox svg{width:100%;height:auto;display:block}
+.ex{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.rk{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--paper)}
+.rk.l3{border-left-color:var(--signal)} .rk.l2{border-left-color:var(--warn)} .rk.l1{border-left-color:var(--steel)} .rk.l0{border-left-color:var(--ok)}
+.rk h3{font-size:22px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--paper2)}
+.l3 .chip{background:var(--signal-soft);color:var(--signal)} .l2 .chip{background:var(--warn-soft);color:var(--warn)} .l1 .chip{background:var(--steel-soft);color:var(--steel)} .l0 .chip{background:var(--ok-soft);color:var(--ok)}
+.rk p{font-size:14px;margin:6px 0 0}
+.rk .today{font-size:14px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.rk .today b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal);display:block}
+.rk .fig{font-family:var(--mono);font-size:14px;margin-top:8px}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+@media (max-width:700px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.rdr-ring{fill:none;stroke:var(--line);stroke-width:1}
+.rdr-axis{stroke:var(--line);stroke-width:1}
+.rdr-area{fill:var(--signal);fill-opacity:.16;stroke:var(--signal);stroke-width:2.5;stroke-linejoin:round}
+.rdr-dot{fill:var(--signal)}
+.rdr-lab{font:600 13px var(--body);fill:var(--ink)}
+.rdr-sc{font:500 12px var(--mono);fill:var(--muted)}
+.rdr-ringlab{font:400 10px var(--mono);fill:var(--muted)}
+</style>
+<section class="step" aria-labelledby="h-map">
+  <div class="sh"><span class="num">02</span><h2 id="h-map">Your blind spot map</h2><span class="sub">The hatched wedges mark the pressure points where you are most exposed. The number is your exposure, from 0 (clear) to 100 (blind spot).</span></div>
+  <div class="mapgrid">
+    <div class="radarbox"><div id="exlab"></div><div id="radar" role="img" aria-label="Radar chart of exposure across five pressure points"></div></div>
+    <div id="ranking" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.calc{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:var(--paper)}
+.calc summary{cursor:pointer;padding:12px 14px;font-family:var(--display);font-size:22px;font-weight:800;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:48px}
+.calc summary small{font:400 13px var(--body);text-transform:none;color:var(--muted)}
+.calc .body{padding:0 14px 14px}
+.calc .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.inp{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:0 10px}
+.inp input{border:0;background:transparent;padding:10px 0;font-family:var(--mono)}
+.inp input:focus-visible{outline:none}
+.inp:focus-within{border-color:var(--steel);box-shadow:0 0 0 2px var(--steel-soft)}
+.inp span{color:var(--muted);font-family:var(--mono);font-size:14px}
+.fld small.err{color:#A3271B;font-weight:600}
+.fld small.err:empty{display:none}
+.inp:has([aria-invalid=true]){border-color:#A3271B}
+.orow>div{min-width:0}.orow .math{overflow-wrap:anywhere}
+.orow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.orow b{font-weight:600;font-size:14px;display:block}
+.orow .math{font-family:var(--mono);font-size:12px;color:var(--muted);display:block}
+.nomath .orow .math{display:none}
+.orow strong{font-family:var(--mono);font-size:18px;overflow-wrap:anywhere}
+.orow.key strong{color:var(--signal)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.tools{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.sop{margin-top:12px}
+@media (max-width:620px){.calc .fields{grid-template-columns:minmax(0,1fr)}.orow{flex-direction:column;gap:2px}}
+</style>
+<section class="step" aria-labelledby="h-calc">
+  <div class="sh"><span class="num">03</span><h2 id="h-calc">Find your dollars</h2><span class="sub">Open the calculators for your top blind spots. Each starts with a marked example. Type your own round numbers and the example turns into yours. About to open? Use your best projected numbers.</span></div>
+  <div class="tools">
+    <label class="chk" for="showmath"><input type="checkbox" id="showmath" checked> Show the math</label>
+    <span class="muted" style="font-size:13px">Not sure of your hourly value? Divide what you want to earn in a year by 2,000.</span>
+  </div>
+  <div id="calcs"></div>
+</section>
+
+<style>
+.cfsvg{width:100%;height:auto;display:block;touch-action:pan-y}
+.cfkey{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:10px 0 2px}
+.cfkey i{display:inline-block;width:20px;border-top:3px solid #1F62A8;margin-right:6px;vertical-align:middle}
+.cfkey i.w{border-top:3px dashed #B0391F}.cfkey i.f{border-top:1.5px dotted var(--muted)}
+.cfread{font-family:var(--mono);font-size:12px;min-height:36px;color:var(--ink)}
+.verdict{border-left:4px solid #1F62A8;background:var(--paper);padding:10px 14px;border-radius:6px;margin:8px 0;font-weight:600}
+.verdict.bad{border-left-color:#B0391F}
+.tw{overflow-x:auto}.cft{border-collapse:collapse;width:100%;font-size:14px}
+.cft th,.cft td{text-align:right;padding:8px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cft th:first-child,.cft td:first-child{text-align:left}.cft thead th{font-size:12px;color:var(--muted);border-top:0}
+</style>
+<section class="step" aria-labelledby="h-cf">
+  <div class="sh"><span class="num">04</span><h2 id="h-cf">Stress test your cash</h2><span class="sub">See your cash for the next 13 weeks, then see what happens when things go wrong. Use money you actually collect and pay, by week. Taxable profit ignores loan principal and owner draws, and depending on your accounting method it can count invoices nobody has paid yet, so it rarely matches the bank.</span></div>
+  <div class="calc" style="padding:14px"><div class="fields" id="cf-f"></div></div>
+  <div id="cf-out"></div>
+</section>
+
+<style>
+.nx{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;background:var(--paper)}
+.nx.primary{border:2px solid var(--ink);background:var(--card)}
+.nx h3{font-size:24px;margin-bottom:4px}
+.nx .price{font-family:var(--mono);font-weight:500}
+.nx .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.pbox{margin-top:8px}
+.copied{font-family:var(--mono);font-size:12px;color:var(--ok);min-height:18px}
+.small{font-size:13px;color:var(--muted)}
+</style>
+<section class="step" aria-labelledby="h-plan">
+  <div class="sh"><span class="num">05</span><h2 id="h-plan">Your plan</h2><span class="sub">Pick a pressure point and copy the prompt into Claude, ChatGPT, or Gemini. Use round numbers only. Leave out customer names, account numbers, passwords, and health or legal details.</span></div>
+  <div class="row2">
+    <div class="fld"><label for="pfocus">Prompt for</label><select id="pfocus"></select></div>
+    <div class="fld" style="justify-content:flex-end"><button class="btn" id="copyprompt" type="button">Copy the prompt</button></div>
+  </div>
+  <div class="pbox"><label class="lab" for="prompt">Edit anything before you paste</label><textarea id="prompt" rows="12"></textarea><div class="copied" id="cp1" role="status"></div></div>
+
+  <h3 style="font-size:28px;margin:22px 0 10px">Your next step</h3>
+  <div id="next"></div>
+
+  <h3 style="font-size:28px;margin:22px 0 10px">Keep a copy</h3>
+  <p class="small">Copy your scan as plain text and keep it in your own notes. It holds your scores, your figures, and your actions.</p>
+  <textarea id="summary" rows="10" aria-label="Scan summary"></textarea>
+  <div class="acts" style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;align-items:center"><button class="btn ghost" id="copysum" type="button">Copy my scan</button><span class="copied" id="cp2" role="status"></span></div>
+</section>
+
+<style>
+.src{border-top:1px solid var(--line);padding:12px 0}
+.src:first-of-type{border-top:0}
+.src b{display:block}
+.src .tg{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--steel)}
+.src .rd{font-size:14px;color:var(--muted)}
+details.dsrc>summary{cursor:pointer;font-family:var(--display);font-size:26px;font-weight:800;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="step">
+  <details class="dsrc">
+    <summary>Why these five pressure points</summary>
+    <p class="small" style="margin-top:8px">What each source says, followed by our reading. Checked December 20, 2026. These numbers change every month, so recheck before you rely on them.</p>
+    <div class="src"><span class="tg">People</span><b>NFIB Small Business Economic Trends, November 2026 (published December 8, 2026; 514 owner responses)</b>
+      <div>Labor quality or availability was the single most important problem for 24% of owners, the top issue for the fifth month in a row. Inflation was second at 18%, and 35% of owners reported openings they could not fill.</div>
+      <div class="rd">Our reading: hiring and the first weeks of a new hire are worth fixing before they become urgent.</div></div>
+    <div class="src"><span class="tg">Cash and customers</span><b>Federal Reserve Banks, Small Business Credit Survey, 2026 Report on Employer Firms (March 3, 2026; fielded September to November 2025; over 6,500 employer firms)</b>
+      <div>Rising costs was by far the top financial challenge. Reaching customers and growing sales was the top operational challenge, followed by hiring or retaining qualified staff.</div>
+      <div class="rd">Our reading: owners feel costs rise on a schedule while sales arrive late and unevenly, so cash timing and prices belong in the same conversation.</div></div>
+    <div class="src"><span class="tg">AI and automation</span><b>U.S. Census Bureau, Business Trends and Outlook Survey, December 14, 2025 to May 3, 2026 (story published May 2026)</b>
+      <div>Between 17% and 20% of U.S. businesses used AI in any business function, and 20% to 23% expected to use it within six months. Firms with at least 20 employees were the biggest users. The Census Bureau widened its wording in November 2025, so earlier figures are lower and not comparable.</div>
+      <div class="rd">Our reading: most small firms have not started, so a clear first three tasks is an early advantage.</div></div>
+    <div class="src"><span class="tg">Owner bottleneck</span><b>No federal survey measures this directly.</b>
+      <div class="rd">This pressure point comes from the Double-U Method and from how owners describe their weeks. It uses your own numbers, not a statistic.</div></div>
+    <p class="small">The calculators use basic arithmetic on the figures you type. They are estimates, not forecasts.</p>
+  </details>
+</section>
+
+<footer class="small" style="padding:8px 0 0">
+  <p>Educational estimates built from the numbers you enter. This is not legal, tax, insurance, or financial advice. Confirm those points with your CPA or attorney.</p>
+  <p>Independent educational content. Not affiliated with or endorsed by Anthropic, OpenAI, or Google. Product names belong to their owners.</p>
+  <p>Questions: <span id="contact"></span></p>
+  <p>&copy; 2026 Russell Moss. All rights reserved.</p>
+</footer>
+</div>
+<style>
+/* Clean Ledger final layer: brick red is reserved for risk, green for brand and "clear" */
+:root{--risk:#B0391F;--risk-soft:#F8E3DC}
+.rk.l3{border-left-color:var(--risk)}.l3 .chip{background:var(--risk-soft);color:var(--risk)}
+.rdr-area{fill:var(--risk);stroke:var(--risk)}.rdr-dot{fill:var(--risk)}
+.calc summary,details.dsrc>summary{text-transform:none;line-height:1.25}
+.calc summary small{line-height:1.4;display:inline-block;margin-top:4px}
+</style>
+
+<script>
+(function(){
+'use strict';
+/* CONFIG: set these after the pages are confirmed public. Facts below come from offers-and-pricing.md v1.7 and Project Brief v1.12. */
+var CONFIG={
+  email:'russlmoss@gmail.com',
+  linkedin:'https://www.linkedin.com/in/russlmoss/',
+  fitCheckUrl:'https://doubleumethod.github.io/blind-spot-scan/fit-check/',   /* paste the public Fit Check link here */
+  kitUrl:'',        /* paste the store link here */
+  asOf:'December 20, 2026'
+};
+
+var P=[
+ {id:'cash',name:'Cash and margins',short:'Cash'},
+ {id:'cust',name:'Customers',short:'Customers'},
+ {id:'people',name:'People',short:'People'},
+ {id:'ai',name:'AI and automation',short:'AI'},
+ {id:'owner',name:'Owner bottleneck',short:'Owner'}
+];
+var PTEXT={
+ cash:'Cash gets tight when sales arrive late and costs arrive on time. Short cash cover and old prices let rising costs eat your profit before you notice.',
+ cust:'Customers come from a channel you can repeat or from luck. Repeat buyers and referrals cost the least, so a weak spot here raises what every new sale costs.',
+ people:'Open roles and a rough first week slow every other part of the business. They show up as delays, errors, and you covering the gap.',
+ ai:'Hours leak into marketing, customer questions, and admin that AI can draft in minutes. The gap is knowing which three tasks to hand off and measuring the result.',
+ owner:'When every decision runs through you, the business cannot grow past your hours, and it stops when you do. Written procedures and handoffs fix it.'
+};
+var TODAY={
+ cash:{open:'List every invoice unpaid past 30 days and call the three largest today. Then pull your top three products or services, subtract what each really costs, and note the one that earns the least.',
+       start:'Add up your first 90 days of costs, including your own pay. That total is your minimum cash target before you open.'},
+ cust:{open:'Message your ten best past customers today. Thank them and ask each for one review and one referral.',
+       start:'Write down 20 people who could be your first customers. Message five of them today.'},
+ people:{open:'Write a one page job ad with the three results the person delivers in 90 days, the pay range, and what a great week looks like. Then list the ten things a new hire needs on day one.',
+         start:'Name the first role you will hire, what it costs each month, and the revenue that triggers the hire.'},
+ ai:{open:'Pick three recurring tasks, one in marketing, one in customer service, one in admin. Estimate each one, try AI on the longest this week, and keep only what saves real time.',
+     start:'Pick three tasks you will repeat every week once you open. Write down how long each should take by hand so you can measure AI against it.'},
+ owner:{open:'Choose one task you did three or more times this month. Record yourself doing it once, then turn it into a checklist with the prompt below.',
+        start:'List the five tasks you will repeat every week. Write the steps for the first one while it is still easy.'}
+};
+var Q=[
+ {id:'q1',p:'cash',t:{open:'If sales stopped today, how many months could your cash cover the bills, including your own pay?',start:'On opening day, how many months of costs, including your own pay, will your cash cover?'},
+  o:[['6 months or more',0],['3 to 6 months',1],['1 to 3 months',2],['Under 1 month, or I do not know',3]]},
+ {id:'q2',p:'cash',t:{open:'When did you last check your prices against your real costs?',start:'How did you set your first prices?'},
+  o:{open:[['Within the last 6 months',0],['6 to 12 months ago',1],['Over a year ago',2],['Never, or I am not sure',3]],
+     start:[['Costed every item and added a target margin',0],['Matched what competitors charge',1],['Picked what felt right',2],['I have not set them yet',3]]}},
+ {id:'q3',p:'cust',t:{open:'Where will your next ten customers come from?',start:'Where will your first ten customers come from?'},
+  o:[['A repeatable channel I can name and measure',0],['Mostly referrals and repeat buyers',1],['A mix I cannot measure',2],['I am not sure',3]]},
+ {id:'q4',p:'cust',t:{open:'How many of your customers buy again or send you a referral?',start:'Do you have a list of 20 people who would buy from you or refer you in your first month?'},
+  o:{open:[['Most of them',0],['About half',1],['A few',2],['I do not track it',3]],
+     start:[['Yes, and I have talked to them',0],['Yes, but I have not asked',1],['I have a few names',2],['No list yet',3]]}},
+ {id:'q5',p:'people',skip:'I work alone and plan to stay that way',t:{open:'How is hiring and keeping people going?',start:'Do you know which role you hire first and what it will cost each month?'},
+  o:{open:[['Fully staffed and stable',0],['One gap or some turnover',1],['Open roles or turnover hurt my delivery',2],['I do the work myself because I cannot hire',3]],
+     start:[['Yes, role and cost written down',0],['I know the role, not the cost',1],['Only a rough idea',2],['Not yet',3]]}},
+ {id:'q6',p:'people',skip:'I work alone and plan to stay that way',t:{open:'What does a new person get on day one?',start:'Have you written what a great first 90 days looks like for that first hire?'},
+  o:{open:[['A written checklist and a named guide',0],['Informal training',1],['Shadowing only',2],['Very little',3]],
+     start:[['Yes, written down',0],['It is in my head',1],['Barely',2],['No',3]]}},
+ {id:'q7',p:'ai',t:{open:'How do you use AI in your business today?',start:'How do you plan to use AI in your business?'},
+  o:{open:[['Weekly, on real tasks, with a result I measured',0],['Now and then',1],['I tried it and stopped',2],['Not at all, or I do not know where to start',3]],
+     start:[['I have three tasks picked and a plan to measure them',0],['I have ideas',1],['I have only tried it casually',2],['No plan yet',3]]}},
+ {id:'q8',p:'ai',t:{open:'Can you name the three recurring tasks AI could take off your plate?',start:'Can you name three tasks AI could handle for you from day one?'},
+  o:[['Yes, written down with hours',0],['I have ideas',1],['Not really',2],['No, or I doubt AI applies to my business',3]]},
+ {id:'q9',p:'owner',t:{open:'How many hours a week do you spend on work someone else or a system could do?',start:'How many hours a week do you expect to spend on admin, scheduling, and follow ups?'},
+  o:[['Under 5',0],['5 to 10',1],['10 to 20',2],['Over 20',3]]},
+ {id:'q10',p:'owner',t:{open:'If you were out for two weeks, what would happen?',start:'If you were sick for two weeks in your first year, what would happen?'},
+  o:[['The business runs fine',0],['Small hiccups',1],['Customers would notice',2],['It would stop',3]]}
+];
+var CALCS=[
+ {id:'c1',p:'cash',title:'Cash and margins',sub:'Cash cover, cash waiting on customers, and the price move that holds your profit',
+  f:[['cash','Cash on hand','$',''],['costs','Monthly costs, including your pay','$',''],['credit','Invoiced on credit each month','$',''],['days','Days customers take to pay you','','days'],['cogs','Share of each sale that goes to direct costs','','%'],['rise','How much those costs rose in 12 months','','%']],
+  ex:{cash:18000,costs:12000,credit:15000,days:38,cogs:42,rise:6}},
+ {id:'c2',p:'cust',title:'Customers',sub:'What a customer is worth, what one costs to win, and what one more per month adds',
+  f:[['sale','Average sale','$',''],['freq','Purchases per customer per year','',''],['years','Years a customer stays','',''],['gm','Gross margin on a sale','','%'],['spend','Marketing spend each month','$',''],['newc','New customers each month','','']],
+  ex:{sale:85,freq:3,years:4,gm:55,spend:600,newc:8}},
+ {id:'c3',p:'people',title:'People',sub:'The cost of an open role, including your own time',
+  f:[['weeks','Weeks a key role stays open','',''],['value','Weekly value of that role\'s work','$',''],['hours','Your hours spent hiring and training per hire','',''],['rate','Your hourly value','$',''],['count','Hires or replacements per year','','']],
+  ex:{weeks:6,value:900,hours:20,rate:50,count:2}},
+ {id:'c4',p:'ai',title:'AI and automation',sub:'Your weekly baseline hours and what they are worth',
+  f:[['mk','Hours a week on marketing','',''],['cs','Hours a week answering customer questions','',''],['ad','Hours a week on quotes, invoices, and admin','',''],['rate','Your hourly value','$','']],
+  ex:{mk:3,cs:4,ad:5,rate:45}},
+ {id:'c5',p:'owner',title:'Owner bottleneck',sub:'What your handoff hours are worth and where to start writing procedures',
+  f:[['hrs','Hours a week on work someone else could do','',''],['rate','Your hourly value','$',''],['tasks','Repeated tasks with no written steps','','']],
+  ex:{hrs:12,rate:60,tasks:6}}
+];
+
+var S={stage:'open',vet:false,a:{}};
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(v,max){
+  if(v==null)return null;
+  var t=String(v).toLowerCase().replace(/[$,%\s]/g,'').replace(/(days?|hours?|hrs?|weeks?|months?|years?)$/,'');
+  var m=/^(\d+\.?\d*|\.\d+)(k|m)?$/.exec(t);
+  if(!m)return null;
+  var n=parseFloat(m[1])*(m[2]==='k'?1000:m[2]==='m'?1000000:1);
+  return n<=(max||1000000000)?n:null;
+}
+var MAX={'c1-days':365,'c1-cogs':100,'c1-rise':1000,'c2-gm':100,'c2-years':100,'c3-weeks':520,'c4-mk':168,'c4-cs':168,'c4-ad':168,'c5-hrs':168};
+function unit(n,w){return r1(n)+' '+w+(r1(n)==='1'?'':'s');}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function r1(n){return (Math.round(n*10)/10).toString();}
+function round2(n){if(n>=1000)return Math.round(n/100)*100;return n>=100?Math.round(n):Math.round(n*100)/100;}
+function pOf(id){return P.filter(function(x){return x.id===id;})[0];}
+
+/* ---------- questions ---------- */
+function renderQuestions(){
+  var h='',i=0;
+  Q.forEach(function(q){
+    var p=pOf(q.p), opts=Array.isArray(q.o)?q.o:q.o[S.stage];
+    var list=opts.slice();
+    if(q.skip)list.push([q.skip,'skip']);
+    h+='<fieldset class="q"><legend><span class="tag">'+esc(p.name)+'</span>'+esc(q.t[S.stage])+'</legend><div class="opts">';
+    list.forEach(function(o,k){
+      var id=q.id+'-'+k, chk=(String(S.a[q.id])===String(o[1]))?' checked':'';
+      h+='<input type="radio" name="'+q.id+'" id="'+id+'" value="'+o[1]+'"'+chk+'><label for="'+id+'">'+esc(o[0])+'</label>';
+    });
+    h+='</div></fieldset>';
+  });
+  $('questions').innerHTML=h;
+}
+
+/* ---------- scoring ---------- */
+function exposure(pid){
+  var vals=[];
+  Q.forEach(function(q){if(q.p===pid){var a=S.a[q.id];if(a!==undefined&&a!=='skip')vals.push(Number(a));}});
+  if(!vals.length)return null;
+  return Math.round(vals.reduce(function(x,y){return x+y;},0)/vals.length/3*100);
+}
+function skipped(pid){var any=false,all=true;Q.forEach(function(q){if(q.p===pid){any=true;if(S.a[q.id]!=='skip')all=false;}});return any&&all;}
+function level(s){return s<=25?{k:0,n:'Clear'}:s<=50?{k:1,n:'Watch'}:s<=75?{k:2,n:'Exposed'}:{k:3,n:'Blind spot'};}
+function answeredCount(){return Object.keys(S.a).length;}
+var EXAMPLE={cash:72,cust:45,people:28,ai:81,owner:60};
+
+/* ---------- radar ---------- */
+function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/5;return [160+r*Math.cos(a),160+r*Math.sin(a)];}
+function renderRadar(){
+  var ex=answeredCount()===0, R=110, svg='';
+  svg+='<svg viewBox="-44 12 410 296" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--risk)" stroke-width="2" stroke-opacity=".38"/></pattern></defs>';
+  [25,50,75,100].forEach(function(v){
+    var pts=P.map(function(_,i){var p=pt(i,R*v/100);return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
+    svg+='<polygon class="rdr-ring" points="'+pts+'"/>';
+  });
+  svg+='<text class="rdr-ringlab" x="164" y="'+(160-R*0.5+3)+'">50</text><text class="rdr-ringlab" x="164" y="'+(160-R+3)+'">100</text>';
+  var sc=P.map(function(p){var s=ex?EXAMPLE[p.id]:exposure(p.id);return s==null?0:s;});
+  P.forEach(function(_,i){var p=pt(i,R);svg+='<line class="rdr-axis" x1="160" y1="160" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>';});
+  P.forEach(function(p,i){
+    if(sc[i]>=51){
+      var a0=-Math.PI/2+i*2*Math.PI/5-Math.PI/5, a1=a0+2*Math.PI/5;
+      var x0=160+R*Math.cos(a0),y0=160+R*Math.sin(a0),x1=160+R*Math.cos(a1),y1=160+R*Math.sin(a1);
+      svg+='<path d="M160,160 L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+R+','+R+' 0 0 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z" fill="url(#hatch)"/>';
+    }
+  });
+  var poly=sc.map(function(s,i){var p=pt(i,R*s/100);return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
+  svg+='<polygon class="rdr-area" points="'+poly+'"/>';
+  sc.forEach(function(s,i){var p=pt(i,R*s/100);svg+='<circle class="rdr-dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4"/>';});
+  P.forEach(function(p,i){
+    var l=pt(i,R+22), anchor=l[0]<150?'end':(l[0]>170?'start':'middle'), dy=(i===0)?-6:(l[1]>200?16:4);
+    var val=ex?String(EXAMPLE[p.id]):(skipped(p.id)?'skipped':(exposure(p.id)==null?'not yet':String(exposure(p.id))));
+    svg+='<text class="rdr-lab" x="'+l[0].toFixed(1)+'" y="'+(l[1]+dy).toFixed(1)+'" text-anchor="'+anchor+'">'+esc(p.short)+'</text><text class="rdr-sc" x="'+l[0].toFixed(1)+'" y="'+(l[1]+dy+14).toFixed(1)+'" text-anchor="'+anchor+'">'+esc(val)+'</text>';
+  });
+  svg+='</svg>';
+  $('radar').innerHTML=svg;
+  $('exlab').innerHTML=ex?'<span class="ex">Example only. Answer the questions to draw your own.</span>':'';
+}
+
+/* ---------- calculators ---------- */
+function calcVals(c){
+  var v={},any=false;
+  c.f.forEach(function(f){var id=c.id+'-'+f[0],el=$(id),n=num(el.value,MAX[id]),bad=n==null&&el.value.trim()!=='';el.setAttribute('aria-invalid',bad?'true':'false');$(id+'-e').textContent=bad?('Enter a number from 0 to '+(MAX[id]||1000000000).toLocaleString('en-US')+'.'):'';v[f[0]]=n;if(n!=null)any=true;});
+  return {v:v,any:any};
+}
+function compute(c,v){
+  var rows=[];
+  if(c.id==='c1'){
+    if(v.cash!=null&&v.costs>0)rows.push({l:'Months your cash covers the bills if sales stopped',v:unit(v.cash/v.costs,'month'),m:money(v.cash)+' cash ÷ '+money(v.costs)+' monthly costs'});
+    if(v.credit!=null&&v.days!=null){
+      rows.push({l:'Cash waiting in unpaid invoices on an average day',v:money(v.credit*v.days/30),m:money(v.credit)+' a month × '+v.days+' days ÷ 30',key:1,unit:'waiting in unpaid invoices'});
+      var d=Math.min(10,v.days);rows.push({l:'Cash freed if customers pay '+d+' days sooner',v:money(v.credit*d/30),m:money(v.credit)+' × '+d+' ÷ 30'});
+    }
+    if(v.cogs!=null&&v.rise!=null){var pp=v.cogs*v.rise/100;rows.push({l:'Price increase that holds your profit in dollars',v:r1(pp)+'%',m:v.cogs+'% direct costs × '+v.rise+'% cost rise. On a $100 sale, add $'+pp.toFixed(2)+'. Assumes other costs and sales volume hold steady.'});}
+  }
+  if(c.id==='c2'){
+    var ltv=(v.sale!=null&&v.freq!=null&&v.years!=null&&v.gm!=null)?v.sale*v.freq*v.years*v.gm/100:null;
+    if(ltv!=null)rows.push({l:'Gross profit from one customer over their time with you',v:money(ltv),m:money(v.sale)+' × '+v.freq+' a year × '+v.years+' years × '+v.gm+'% margin'});
+    var cac=(v.spend!=null&&v.newc>0)?v.spend/v.newc:null;
+    if(cac!=null)rows.push({l:'What it costs to win one new customer',v:money(cac),m:money(v.spend)+' ÷ '+v.newc+' new customers'});
+    if(ltv!=null&&cac>0)rows.push({l:'Gross profit returned for every $1 you spend to win a customer',v:'$'+(ltv/cac).toFixed(2),m:money(ltv)+' ÷ '+money(cac)+'. Below $1.00 means each new customer loses money.'});
+    if(ltv!=null)rows.push({l:'One more customer every month for a year adds',v:money(ltv*12),m:money(ltv)+' × 12',key:1,unit:'in customer value from one more win a month'});
+  }
+  if(c.id==='c3'){
+    if(v.weeks!=null&&v.value!=null&&v.hours!=null&&v.rate!=null){
+      var pv=v.weeks*v.value+v.hours*v.rate;
+      rows.push({l:'Cost of one open role, including your time',v:money(pv),m:v.weeks+' weeks × '+money(v.value)+' + '+v.hours+' hours × '+money(v.rate)});
+      if(v.count!=null)rows.push({l:'Yearly exposure from hiring and replacing',v:money(pv*v.count),m:money(pv)+' × '+v.count+' a year',key:1,unit:'a year in open role and hiring cost'});
+    }
+  }
+  if(c.id==='c4'){
+    var any=(v.mk!=null||v.cs!=null||v.ad!=null);
+    if(any){
+      var t=(v.mk||0)+(v.cs||0)+(v.ad||0);
+      rows.push({l:'Combined hours a week on marketing, customer questions, and admin',v:unit(t,'hour'),m:(v.mk||0)+' + '+(v.cs||0)+' + '+(v.ad||0),base:t});
+      rows.push({l:t>=8?'Meets the 8 hour screen for the AI Setup':'Below the 8 hour screen, so the Kit fits better',v:t>=8?'Yes':'Not yet',m:'The AI Setup needs a signed baseline of at least 8 combined hours a week.'});
+      if(v.rate!=null)rows.push({l:'What 5 of those hours a week are worth to you in a year',v:money(5*v.rate*52),m:'5 hours × '+money(v.rate)+' × 52 weeks. This values the hours. It does not promise savings. Savings are measured against a baseline.',key:1,unit:'a year, what 5 hours a week is worth'});
+    }
+  }
+  if(c.id==='c5'){
+    if(v.hrs!=null&&v.rate!=null){
+      var y=v.hrs*v.rate*52;
+      rows.push({l:'Yearly value of the hours you spend on work others could do',v:money(y),m:v.hrs+' hours × '+money(v.rate)+' × 52 weeks',key:1,unit:'a year in handoff hours'});
+      rows.push({l:'If you hand off half of them',v:money(y/2),m:money(y)+' ÷ 2'});
+    }
+    if(v.tasks!=null)rows.push({l:'Procedures to write, starting with the one you repeat most',v:String(v.tasks),m:'Write one a week and the list is done in about '+unit(Math.ceil(v.tasks),'week')+'.'});
+  }
+  return rows;
+}
+function renderCalcShells(){
+  var h='';
+  CALCS.forEach(function(c,ci){
+    h+='<details class="calc" id="d-'+c.id+'"'+(ci===0?' open':'')+'><summary><span>'+esc(c.title)+'<br><small>'+esc(c.sub)+'</small></span></summary><div class="body"><div class="fields">';
+    c.f.forEach(function(f){
+      var id=c.id+'-'+f[0], pre=f[2]?'<span>'+f[2]+'</span>':'', suf=f[3]?'<span>'+f[3]+'</span>':'';
+      h+='<div class="fld"><label for="'+id+'">'+esc(f[1])+'</label><div class="inp">'+pre+'<input type="text" inputmode="decimal" autocomplete="off" id="'+id+'" placeholder="'+c.ex[f[0]]+'" aria-describedby="'+id+'-e">'+suf+'</div><small class="err" id="'+id+'-e"></small></div>';
+    });
+    h+='</div><div id="'+c.id+'-out"></div>';
+    if(c.id==='c5'){
+      h+='<div class="sop"><div class="fld"><label for="soptask">Turn one task into a procedure</label><input type="text" id="soptask" maxlength="80" placeholder="Example: send a quote after a first call"></div><textarea id="sopout" rows="10" aria-label="Procedure template"></textarea><div class="note">Fill in the steps yourself, or paste the template and your notes into your AI and ask it to complete the procedure.</div></div>';
+    }
+    h+='</div></details>';
+  });
+  $('calcs').innerHTML=h;
+}
+/* ---------- 13 week cash stress test ---------- */
+var CF=[['cash','Cash in the bank today','$',18000],['sales','Cash collected in a normal week','$',4500],['bills','Weekly bills, averaged','$',1800],['pay','Payroll and your own pay, every two weeks','$',4200],['big','One large bill coming up (tax, insurance, repair)','$',5000],['bigwk','Week that bill is due, 1 to 13','',6],['floor','Lowest balance you are comfortable with','$',6000]];
+MAX['cf-bigwk']=13;
+function cash13(v,o){
+  var c=v.cash,out=[],w,inn,cost;
+  for(w=1;w<=13;w++){
+    inn=w<=(o.gap||0)?0:v.sales*(1-(o.drop||0));
+    cost=(v.bills+(w%2===0?v.pay:0))*(1+(o.rise||0))+(w===v.bigwk?v.big:0);
+    c+=inn-cost;out.push(c);
+  }
+  return out;
+}
+var SCEN=[['As planned',{}],['Sales drop 20%',{drop:.2}],['No collections for two weeks',{gap:2}],['Bills and payroll rise 10%',{rise:.1}],['All three at once',{drop:.2,gap:2,rise:.1}]];
+function sm(n){return (n<0?'\u2212$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');}
+function lowOf(a){var m=Math.min.apply(null,a);return {v:m,w:a.indexOf(m)+1};}
+var CFS=null;
+function renderCashShell(){
+  $('cf-f').innerHTML=CF.map(function(f){var id='cf-'+f[0];return '<div class="fld"><label for="'+id+'">'+esc(f[1])+'</label><div class="inp">'+(f[2]?'<span>'+f[2]+'</span>':'')+'<input type="text" inputmode="decimal" autocomplete="off" id="'+id+'" placeholder="'+f[3]+'" aria-describedby="'+id+'-e"></div><small class="err" id="'+id+'-e"></small></div>';}).join('');
+}
+function renderCash(){
+  var v={},any=false,badAny=false;
+  CF.forEach(function(f){var id='cf-'+f[0],t=$(id).value.trim(),n=num(t,MAX[id]);if(f[0]==='bigwk'&&n!=null&&(n<1||n%1))n=null;var bad=t!==''&&n==null;if(t!=='')any=true;if(bad)badAny=true;v[f[0]]=n;$(id).setAttribute('aria-invalid',bad?'true':'false');$(id+'-e').textContent=bad?(f[0]==='bigwk'?'Enter a whole week from 1 to 13.':'Enter a number from 0 to 1,000,000,000.'):'';});
+  CFS=null;var h='';
+  if(!any){CF.forEach(function(f){v[f[0]]=f[3];});h+='<span class="ex">Example with the numbers in the boxes</span>';}
+  else{
+    if(badAny||v.cash==null||v.sales==null||(v.bills==null&&v.pay==null)){$('cf-out').innerHTML='<p class="note">Enter your cash today, weekly collections, and at least one of bills or payroll to see your 13 weeks. Blank boxes for the rest count as zero.</p>';return;}
+    if(v.big>0&&v.bigwk==null){$('cf-out').innerHTML='<p class="note">Add the week your large bill is due.</p>';return;}
+    ['bills','pay','big','floor'].forEach(function(k){if(v[k]==null)v[k]=0;});
+  }
+  var res=SCEN.map(function(x){var a=cash13(v,x[1]),l=lowOf(a),u=-1;a.some(function(n,i){if(n<v.floor){u=i+1;return true;}});return {n:x[0],a:a,low:l,under:u,gap:Math.max(0,v.floor-l.v)};});
+  var A=res[0],W=res[4];
+  var msg=A.under>0?'On your current plan, cash drops below your comfort line in week '+A.under+'. The most you would need to cover is '+sm(A.gap)+'.':W.under>0?'Your plan holds. If all three problems hit together, cash drops below your comfort line in week '+W.under+', and you would need '+sm(W.gap)+' to stay above it.':'Your plan holds for 13 weeks, even with all three problems at once.';
+  h+='<p class="verdict'+(A.under>0?' bad':'')+'">'+msg+'</p>';
+  var all=A.a.concat(W.a,[v.floor,0,v.cash]),mx=Math.max.apply(null,all),mn=Math.min.apply(null,all);if(mx===mn)mx=mn+1;
+  var X=function(i){return 14+i*(332/13);},Y=function(n){return 16+(mx-n)/(mx-mn)*168;};
+  var ln=function(a){return [v.cash].concat(a).map(function(n,i){return X(i).toFixed(1)+','+Y(n).toFixed(1);}).join(' ');};
+  h+='<div class="cfkey"><span><i></i>As planned</span><span><i class="w"></i>All three at once</span><span><i class="f"></i>Your comfort line</span></div>';
+  h+='<svg class="cfsvg" id="cfsvg" viewBox="0 0 360 212" role="img" aria-label="Cash balance by week. '+esc(msg)+'"><line x1="14" x2="346" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="var(--line)"/><line x1="14" x2="346" y1="'+Y(v.floor).toFixed(1)+'" y2="'+Y(v.floor).toFixed(1)+'" stroke="var(--muted)" stroke-dasharray="2 4"/><polyline points="'+ln(W.a)+'" fill="none" stroke="#B0391F" stroke-width="2" stroke-dasharray="6 4"/><polyline points="'+ln(A.a)+'" fill="none" stroke="#1F62A8" stroke-width="2"/><line id="cfx" y1="16" y2="184" stroke="var(--muted)" visibility="hidden"/>'+[0,4,8,13].map(function(i){return '<text class="rdr-ringlab" x="'+X(i)+'" y="204" text-anchor="'+(i===0?'start':i===13?'end':'middle')+'">'+(i?'Week '+i:'Today')+'</text>';}).join('')+'</svg><div class="cfread" id="cfread">Touch or point at the chart to read any week.</div>';
+  h+='<div class="tw"><table class="cft"><thead><tr><th>What happens</th><th>Lowest cash</th><th>Week</th><th>Short by</th></tr></thead><tbody>'+res.map(function(x){return '<tr><td>'+x.n+'</td><td>'+sm(x.low.v)+'</td><td>'+x.low.w+'</td><td>'+(x.gap?sm(x.gap):'Covered')+'</td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<details style="margin-top:8px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">See every week</summary><div class="tw"><table class="cft"><thead><tr><th>Week</th><th>As planned</th><th>All three</th></tr></thead><tbody>'+A.a.map(function(n,i){return '<tr><td>'+(i+1)+'</td><td>'+sm(n)+'</td><td>'+sm(W.a[i])+'</td></tr>';}).join('')+'</tbody></table></div></details><p class="note">Assumes payroll lands in even weeks and other weeks repeat. "Short by" is the gap between your lowest cash and your comfort line. Confirm tax dates and borrowing decisions with your CPA.</p>';
+  var wasOpen=$('cf-out').querySelector('details[open]');$('cf-out').innerHTML=h;if(wasOpen)$('cf-out').querySelector('details').open=true;
+  var sv=$('cfsvg'),mv=function(e){var b=sv.getBoundingClientRect(),i=Math.max(1,Math.min(13,Math.round(((e.clientX-b.left)/b.width*360-14)/(332/13))));$('cfx').setAttribute('x1',X(i));$('cfx').setAttribute('x2',X(i));$('cfx').setAttribute('visibility','visible');$('cfread').textContent='Week '+i+': '+sm(A.a[i-1])+' as planned, '+sm(W.a[i-1])+' with all three.';};
+  sv.addEventListener('pointermove',mv);sv.addEventListener('pointerdown',mv);
+  if(any)CFS={v:v,plan:A,worst:W,msg:msg};
+}
+var KEY={};
+function renderCalcOutputs(){
+  CALCS.forEach(function(c){
+    var cv=calcVals(c), v=cv.any?cv.v:c.ex, rows=compute(c,v), h='';
+    KEY[c.id]=null;
+    if(!cv.any)h+='<span class="ex">Example with the numbers in the boxes</span>';
+    if(!rows.length)h+='<p class="note">Fill in the fields above to see your figures.</p>';
+    rows.forEach(function(r){
+      h+='<div class="orow'+(r.key?' key':'')+'"><div><b>'+esc(r.l)+'</b><span class="math">'+esc(r.m)+'</span></div><strong>'+esc(r.v)+'</strong></div>';
+      if(cv.any&&r.key)KEY[c.id]={v:r.v,unit:r.unit};
+      if(cv.any&&r.base!=null)KEY[c.id+'base']=r.base;
+    });
+    if(!cv.any)delete KEY[c.id+'base'];
+    if(c.id==='c1'&&cv.any){/* months for summary */var m=(cv.v.cash!=null&&cv.v.costs>0)?r1(cv.v.cash/cv.v.costs):null;KEY.c1months=m;}
+    $(c.id+'-out').innerHTML=h;
+  });
+  $('calcs').className=$('showmath').checked?'':'nomath';
+}
+function sopText(){
+  var t=($('soptask').value||'').trim()||'[task name]';
+  return 'PROCEDURE: '+t+'\nPurpose: why this task exists and who it serves\nTrigger: what starts it\nOwner: who does it\nTools: what you need open\nSteps:\n  1. \n  2. \n  3. \nDone means: how you know it is finished\nCommon mistakes: the two errors that happen most\nTime it should take: \nLast updated: ';
+}
+
+/* ---------- ranking ---------- */
+function renderRanking(){
+  var ex=answeredCount()===0, items=P.map(function(p){return {p:p,s:ex?EXAMPLE[p.id]:exposure(p.id),sk:!ex&&skipped(p.id)};});
+  var answered=items.filter(function(x){return x.s!=null});
+  answered.sort(function(a,b){return b.s-a.s;});
+  var rest=items.filter(function(x){return x.s==null});
+  var h='';
+  if(ex)h+='<span class="ex">Example ranking</span>';
+  answered.forEach(function(x,i){
+    var L=level(x.s), key=KEY[CALCS.filter(function(c){return c.p===x.p.id})[0].id];
+    h+='<div class="rk l'+L.k+'"><h3><span><span class="mono" style="font-size:16px;color:var(--muted)">'+(i+1)+'. </span>'+esc(x.p.name)+'</span><span class="chip">'+esc(L.n)+' '+x.s+'</span></h3><p>'+esc(PTEXT[x.p.id])+'</p>'+
+      (ex?'':'<div class="today"><b>Do this today</b>'+esc(TODAY[x.p.id][S.stage])+'</div>')+
+      (key?'<div class="fig">'+esc(key.v)+' '+esc(key.unit)+'</div>':'')+
+      '<div style="margin-top:10px"><button type="button" class="btn ghost sm" data-open="'+CALCS.filter(function(c){return c.p===x.p.id})[0].id+'">Open the calculator</button></div></div>';
+  });
+  rest.forEach(function(x){
+    h+='<div class="rk"><h3><span>'+esc(x.p.name)+'</span><span class="chip">'+(skipped(x.p.id)?'Skipped':'Not yet')+'</span></h3><p class="muted">'+(skipped(x.p.id)?'You work alone, so this one does not apply.':'Answer its two questions to place it on the map.')+'</p></div>';
+  });
+  $('ranking').innerHTML=h;
+}
+function topTwo(){
+  return P.map(function(p){return {p:p,s:exposure(p.id)};}).filter(function(x){return x.s!=null;}).sort(function(a,b){return b.s-a.s;}).slice(0,2);
+}
+
+/* ---------- prompt ---------- */
+var ASK={
+ cash:'Build a simple 13 week cash view from these numbers and show where cash drops below one month of costs. Then tell me which unpaid invoices or price changes would help most.',
+ cust:'Rank my three cheapest ways to win repeat customers, reviews, and referrals, and give me the exact message to send for each.',
+ people:'Draft a one page job description and a day one onboarding checklist, and tell me what to measure in the first 90 days.',
+ ai:'Pick the three recurring tasks that use the most hours, one each in marketing, customer service, and admin, and write the exact prompt I should use for each. Tell me how to time each task before and after.',
+ owner:'Turn the task below into a one page procedure that someone else could follow without asking me questions, and list the three decisions I should keep for myself.'
+};
+function facts(pid){
+  var c=CALCS.filter(function(x){return x.p===pid})[0], cv=calcVals(c), out=[];
+  if(pid==='cash'&&CFS){CF.forEach(function(f){if(f[0]==='bigwk'&&!CFS.v.big)return;out.push('- '+f[1]+': '+f[2]+round2(CFS.v[f[0]]).toLocaleString('en-US'));});out.push('- My 13 week stress test: lowest cash '+sm(round2(Math.abs(CFS.plan.low.v))*(CFS.plan.low.v<0?-1:1))+' in week '+CFS.plan.low.w+' as planned, '+sm(round2(Math.abs(CFS.worst.low.v))*(CFS.worst.low.v<0?-1:1))+' in week '+CFS.worst.low.w+' if sales drop 20%, nothing is collected for two weeks, and costs rise 10%');}
+  if(!cv.any&&out.length)return out.join('\n');
+  if(!cv.any)return '[Add your round figures here, or fill in the calculator above.]';
+  c.f.forEach(function(f){var n=cv.v[f[0]];if(n!=null)out.push('- '+f[1]+': '+(f[2]||'')+round2(n).toLocaleString('en-US')+(f[3]==='%'?'%':(f[3]?' '+f[3]:'')));});
+  return out.join('\n');
+}
+function buildPrompt(pid){
+  var p=pOf(pid), biz=($('biz').value||'').trim()||'[one line: what you sell and to whom, no names]';
+  var extra=(pid==='owner'&&($('soptask').value||'').trim())?('\nTask to document: '+$('soptask').value.trim()):'';
+  return 'Act as my business advisor. Challenge my assumptions, show your math, and tell me what to verify.\n\n'+
+   'My business: '+biz+'\nStage: '+(S.stage==='open'?'already open':'about to open')+'\nFocus: '+p.name+'\n\nWhat I know, in round figures:\n'+facts(pid)+extra+'\n\n'+
+   'Ask me up to five questions first if anything is missing. Then '+ASK[pid].charAt(0).toLowerCase()+ASK[pid].slice(1)+' Finish with three actions I can complete this week, ranked by dollars or hours, and tell me what could make each one wrong.';
+}
+var promptEdited=false,sopEdited=false;
+function renderPromptSelect(){
+  var sel=$('pfocus'), cur=sel.value, tt=topTwo().map(function(x){return x.p.id;});
+  var order=tt.concat(P.map(function(p){return p.id;}).filter(function(i){return tt.indexOf(i)<0;}));
+  if(!sel.dataset.ready||sel.dataset.order!==order.join(',')){
+    sel.innerHTML=order.map(function(id,i){return '<option value="'+id+'">'+esc(pOf(id).name)+(i<tt.length?' (top '+(i+1)+')':'')+'</option>';}).join('');
+    sel.dataset.order=order.join(',');sel.dataset.ready='1';
+    if(cur&&order.indexOf(cur)>=0)sel.value=cur;
+  }
+}
+function renderPrompt(force){
+  renderPromptSelect();
+  if(!promptEdited||force)$('prompt').value=buildPrompt($('pfocus').value);
+}
+
+/* ---------- next step ---------- */
+function mail(sub){return 'mailto:'+CONFIG.email+'?subject='+encodeURIComponent(sub);}
+function cta(url,label,sub){
+  if(url)return '<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
+  return '<a class="btn" href="'+mail(sub)+'">'+esc('Ask for the link')+'</a><span class="small">Email '+esc(CONFIG.email)+' and I will send it.</span>';
+}
+function renderNext(){
+  var base=KEY.c4base, rev=$('rev').value, h='', cards=[];
+  var fit='<div class="nx'+''+'"><h3>AI Fit Check</h3><p><span class="price">Free</span>. A four page guide that shows where your hours go, which tasks AI can take over in your kind of business, and the three safety rules: verify by stakes, protect what you paste, and own what you create.</p><div class="acts">'+cta(CONFIG.fitCheckUrl,'Get the AI Fit Check','AI Fit Check')+'</div></div>';
+  var kit='<div class="nx'+(S.stage==='start'||(base!=null&&base<8)?' primary':'')+'"><h3>Blind Spot Kit</h3><p><span class="price">$47</span>, with a 14 day refund. A 15 minute Self-Check, the 28 step Startup Roadmap, the five AI questions answered, your first three AI wins, 15 prompts, the workbook, and the phone friendly Tracker.'+(S.stage==='start'?' Built for founders about to open.':'')+'</p><div class="acts">'+(CONFIG.kitUrl?cta(CONFIG.kitUrl,'Get the Kit','Blind Spot Kit'):'<a class="btn" href="'+mail('Tell me when the Kit opens')+'">Tell me when it opens</a><span class="small">The store opens soon. Email '+esc(CONFIG.email)+' and I will send you the link.</span>')+'</div></div>';
+  var setup='<div class="nx primary"><h3>Blind Spot AI Setup</h3><p><span class="price">$1,500</span>. Founding rate <span class="price">$997</span> for the first five signed and paid clients. I set up your Business Brief and AI workspace and build three workflows with you, for marketing, customer service, and admin. It carries a written guarantee on the hours saved, measured against a baseline we sign together. Full terms are in the engagement letter.</p><p class="small">Reserving a spot takes no payment. A spot counts as filled once the engagement letter is signed and paid.'+(base!=null?' Your baseline of '+r1(base)+' hours a week meets the 8 hour screen.':'')+'</p><div class="acts"><a class="btn" href="'+mail('Reserve a founding spot')+'">Ask to reserve a spot</a><span class="small">Email '+esc(CONFIG.email)+'</span></div></div>';
+  var diag='<div class="nx"><h3>Double-U Diagnostic</h3><p><span class="price">$2,500</span>, by application, for businesses at roughly $500K to $5M in revenue with cash position and aging reports in hand. A two week review of cash flow, pricing, customers, operations, and AI opportunities, with every finding tied to a dollar figure. The 3x Guarantee: the findings identify at least three times your fee with the math shown, or you can request a full refund within 14 days of delivery.</p><div class="acts"><a class="btn" href="'+mail('Diagnostic application')+'">Apply for a Diagnostic</a><span class="small">Email '+esc(CONFIG.email)+'</span></div></div>';
+  var vet='<div class="nx"><h3>Veteran or military spouse</h3><p>You buy the same products at the same prices as every other owner. Many veterans first meet this work through a free Blind Spot Briefing, which is education only. If your transition program, veteran business center, or SBDC would host one, ask them to contact '+esc(CONFIG.email)+'.</p><div class="acts"><a class="btn ghost" href="'+mail('Blind Spot Briefing for our group')+'">Ask about a Briefing</a></div></div>';
+  if(S.stage==='start'){cards.push(kit,fit);}
+  else{
+    if(base!=null&&base>=8)cards.push(setup);
+    else if(base!=null)cards.push(kit);
+    else cards.push('<div class="nx primary"><h3>One step first</h3><p>Fill in the AI and automation calculator above. Your combined weekly hours decide whether the AI Setup or the Kit fits you better.</p><div class="acts"><button type="button" class="btn" data-open="c4">Open that calculator</button></div></div>');
+    cards.push(fit);
+    if(base!=null&&base>=8)cards.push(kit);
+    if(rev==='band'&&$('aging')&&$('aging').checked)cards.push(diag);
+  }
+  var agingRow=(S.stage==='open'&&rev==='band')?'<label class="chk" for="aging"><input type="checkbox" id="aging"'+($('aging')&&$('aging').checked?' checked':'')+'> I have my cash position and aging reports in hand</label>':'';
+  if(S.vet)cards.push(vet);
+  if(Date.now()<Date.parse('2026-12-31T00:00:00-07:00'))cards.push('<div class="nx"><h3>Founding list</h3><p>Comment LIST on Russell Moss\'s posts on <a href="'+esc(CONFIG.linkedin)+'" target="_blank" rel="noopener">LinkedIn</a> to get early access on December 30 and the first chance to reserve a founding rate spot.</p></div>');
+  var hadFocus=document.activeElement&&document.activeElement.id==='aging';
+  $('next').innerHTML=agingRow+cards.join('');
+  if(hadFocus&&$('aging'))$('aging').focus();
+}
+
+/* ---------- summary ---------- */
+function renderSummary(){
+  var ex=answeredCount()===0;
+  if(ex){$('summary').value='Answer the quick read questions and your scan appears here.';return;}
+  var L=['BLIND SPOT SCAN, The Double-U Method by Russell Moss','Date: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),'Stage: '+(S.stage==='open'?'Already open':'About to open')+(S.vet?', veteran or military spouse':''),'','MAP (exposure 0 to 100)'];
+  P.forEach(function(p){var s=exposure(p.id);L.push('  '+p.name+': '+(skipped(p.id)?'skipped':(s==null?'not answered':s+' ('+level(s).n+')')));});
+  var t2=topTwo();
+  if(t2.length){L.push('','TOP BLIND SPOTS');t2.forEach(function(x,i){L.push('  '+(i+1)+'. '+x.p.name+'. Today: '+TODAY[x.p.id][S.stage]);});}
+  var figs=[];CALCS.forEach(function(c){var k=KEY[c.id];if(k)figs.push('  '+pOf(c.p).name+': '+k.v+' '+k.unit);});
+  if(KEY.c1months)figs.push('  Cash cover: '+unit(Number(KEY.c1months),'month')+' if sales stopped');
+  if(CFS)figs.push('  13 week stress test: '+CFS.msg);
+  if(figs.length){L.push('','FIGURES FROM MY NUMBERS');L=L.concat(figs);}
+  L.push('','Built in my browser. Nothing was sent or saved. Estimates only, not advice. Confirm tax, legal, and insurance points with a CPA or attorney.');
+  $('summary').value=L.join('\n');
+}
+
+/* ---------- progress and master update ---------- */
+function updateProgress(){
+  var n=answeredCount();
+  $('progtxt').textContent=n+' of 10 answered';
+  $('progbar').style.width=(n*10)+'%';
+}
+function update(){
+  updateProgress();
+  renderCalcOutputs();
+  renderCash();
+  renderRadar();
+  renderRanking();
+  renderPrompt(false);
+  renderNext();
+  renderSummary();
+}
+
+/* ---------- events ---------- */
+function copy(text,ta,msgEl){
+  function fallback(){try{ta.focus();ta.select();msgEl.textContent='Press Ctrl+C (Cmd+C on a Mac) to copy.';}catch(e){msgEl.textContent='Select the text and copy it.';}}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msgEl.textContent='Copied.';setTimeout(function(){msgEl.textContent='';},2500);},fallback);}
+    else fallback();
+  }catch(e){fallback();}
+}
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.name==='stage'){S.stage=t.value;S.a={};renderQuestions();promptEdited=false;update();return;}
+  if(t.id==='vet'){S.vet=t.checked;update();return;}
+  if(t.type==='radio'&&/^q\d+$/.test(t.name)){S.a[t.name]=t.value==='skip'?'skip':Number(t.value);update();return;}
+  if(t.id==='rev'||t.id==='aging'||t.id==='showmath'){update();return;}
+  if(t.id==='pfocus'){promptEdited=false;renderPrompt(true);return;}
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id==='prompt'){promptEdited=true;return;}
+  if(t.id==='sopout'){sopEdited=true;return;}
+  if(t.id==='soptask'){if(sopEdited)$('sopout').value=$('sopout').value.replace(/^PROCEDURE:.*$/m,function(){return sopText().split('\n')[0];});else $('sopout').value=sopText();renderPrompt(false);return;}
+  if(t.id==='biz'||/^c(\d|f)-/.test(t.id)){update();return;}
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-open]');
+  if(b){var d=$('d-'+b.getAttribute('data-open'));if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+  if(e.target.id==='copyprompt')copy($('prompt').value,$('prompt'),$('cp1'));
+  if(e.target.id==='copysum')copy($('summary').value,$('summary'),$('cp2'));
+});
+
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
+/* ---------- start ---------- */
+$('contact').innerHTML=esc(CONFIG.email);
+renderQuestions();
+renderCalcShells();
+renderCashShell();
+$('sopout').value=sopText();
+update();
+renderPrompt(true);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['keydown','input','change'].slice(1))e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

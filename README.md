@@ -8,3 +8,4 @@ Free tools for small business owners from The Double-U Method by Russell Moss.
 Educational estimates only. Confirm legal, tax, and insurance points with your CPA or attorney.
 
 © 2026 Russell Moss. All rights reserved.
+Version 1.2

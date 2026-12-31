@@ -101,7 +101,7 @@ textarea{resize:vertical;font-family:var(--mono);font-size:13px;line-height:1.5}
   <label class="chk" for="vet"><input type="checkbox" id="vet"> I am a veteran or military spouse</label>
   <div class="row2" style="margin-top:6px">
     <div class="fld"><label for="biz">What you sell, and to whom</label><input type="text" id="biz" maxlength="120" placeholder="Example: lawn care for homeowners" autocomplete="off"><small>One line, no names. It goes into your AI prompt.</small></div>
-    <div class="fld"><label for="rev">Yearly revenue</label><select id="rev"><option value="">Choose one</option><option value="under">Under $500K</option><option value="band">$500K to $5M</option><option value="over">Over $5M</option></select><small>Used only to pick your next step.</small></div>
+    <div class="fld" id="revfld"><label for="rev">Yearly revenue</label><select id="rev"><option value="">Choose one</option><option value="under">Under $500K</option><option value="band">$500K to $5M</option><option value="over">Over $5M</option></select><small>Used only to pick your next step.</small></div>
   </div>
 </section>
 
@@ -293,6 +293,7 @@ var CONFIG={
   linkedin:'https://www.linkedin.com/in/russlmoss/',
   fitCheckUrl:'https://doubleumethod.github.io/blind-spot-scan/fit-check/',   /* paste the public Fit Check link here */
   kitUrl:'',        /* paste the store link here */
+  paidOpen:false,   /* free only through January 30, 2027. Set to true once Russell confirms the LLC, EIN, bank account and E&O policy */
   asOf:'December 20, 2026'
 };
 
@@ -482,7 +483,7 @@ function compute(c,v){
     if(any){
       var t=(v.mk||0)+(v.cs||0)+(v.ad||0);
       rows.push({l:'Combined hours a week on marketing, customer questions, and admin',v:unit(t,'hour'),m:(v.mk||0)+' + '+(v.cs||0)+' + '+(v.ad||0),base:t});
-      rows.push({l:t>=8?'Meets the 8 hour screen for the AI Setup':'Below the 8 hour screen, so the Kit fits better',v:t>=8?'Yes':'Not yet',m:'The AI Setup needs a signed baseline of at least 8 combined hours a week.'});
+      if(CONFIG.paidOpen)rows.push({l:t>=8?'Meets the 8 hour screen for the AI Setup':'Below the 8 hour screen, so the Kit fits better',v:t>=8?'Yes':'Not yet',m:'The AI Setup needs a signed baseline of at least 8 combined hours a week.'});
       if(v.rate!=null)rows.push({l:'What 5 of those hours a week are worth to you in a year',v:money(5*v.rate*52),m:'5 hours × '+money(v.rate)+' × 52 weeks. This values the hours. It does not promise savings. Savings are measured against a baseline.',key:1,unit:'a year, what 5 hours a week is worth'});
     }
   }
@@ -655,6 +656,14 @@ function renderNext(){
   var setup='<div class="nx primary"><h3>Blind Spot AI Setup</h3><p><span class="price">$1,500</span>. Founding rate <span class="price">$997</span> for the first five signed and paid clients. I set up your Business Brief and AI workspace and build three workflows with you, for marketing, customer service, and admin. It carries a written guarantee on the hours saved, measured against a baseline we sign together. Full terms are in the engagement letter.</p><p class="small">Reserving a spot takes no payment. A spot counts as filled once the engagement letter is signed and paid.'+(base!=null?' Your baseline of '+r1(base)+' hours a week meets the 8 hour screen.':'')+'</p><div class="acts"><a class="btn" href="'+mail('Reserve a founding spot')+'">Ask to reserve a spot</a><span class="small">Email '+esc(CONFIG.email)+'</span></div></div>';
   var diag='<div class="nx"><h3>Double-U Diagnostic</h3><p><span class="price">$2,500</span>, by application, for businesses at roughly $500K to $5M in revenue with cash position and aging reports in hand. A two week review of cash flow, pricing, customers, operations, and AI opportunities, with every finding tied to a dollar figure. The 3x Guarantee: the findings identify at least three times your fee with the math shown, or you can request a full refund within 14 days of delivery.</p><div class="acts"><a class="btn" href="'+mail('Diagnostic application')+'">Apply for a Diagnostic</a><span class="small">Email '+esc(CONFIG.email)+'</span></div></div>';
   var vet='<div class="nx"><h3>Veteran or military spouse</h3><p>You buy the same products at the same prices as every other owner. Many veterans first meet this work through a free Blind Spot Briefing, which is education only. If your transition program, veteran business center, or SBDC would host one, ask them to contact '+esc(CONFIG.email)+'.</p><div class="acts"><a class="btn ghost" href="'+mail('Blind Spot Briefing for our group')+'">Ask about a Briefing</a></div></div>';
+  if(!CONFIG.paidOpen){
+    vet='<div class="nx"><h3>Veteran or military spouse</h3><p>I offer a free Blind Spot Briefing, which is education only. If your transition program, veteran business center, or SBDC would host one, ask them to contact '+esc(CONFIG.email)+'.</p><div class="acts"><a class="btn ghost" href="'+mail('Blind Spot Briefing for our group')+'">Ask about a Briefing</a></div></div>';
+    fit=fit.replace('class="nx"','class="nx primary"');
+    var stay='<div class="nx"><h3>Tell me what you found</h3><p>Email me which blind spot came up highest and where you got stuck. Say so if you would like to hear when I add new free tools. Please leave out account numbers and customer details.</p><div class="acts"><a class="btn ghost" href="'+mail('What my Blind Spot Scan showed')+'">Email Russell</a><span class="small">'+esc(CONFIG.email)+'</span></div></div>';
+    $('revfld').style.display='none';
+    $('next').innerHTML=fit+stay+(S.vet?vet:'');
+    return;
+  }
   if(S.stage==='start'){cards.push(kit,fit);}
   else{
     if(base!=null&&base>=8)cards.push(setup);

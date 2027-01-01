@@ -662,8 +662,9 @@ function renderNext(){
     fit=fit.replace('class="nx"','class="nx primary"');
     var stay='<div class="nx"><h3>Tell me what you found</h3><p>Email me which blind spot came up highest and where you got stuck. Say so if you would like to hear when I add new free tools. Please leave out account numbers and customer details.</p><div class="acts"><a class="btn ghost" href="'+mail('What my Blind Spot Scan showed')+'">Email Russell</a><span class="small">'+esc(CONFIG.email)+'</span></div></div>';
     $('revfld').style.display='none';
+    var list='<div class="nx"><h3>Want the next free tool?</h3><p>Join my email list and I will tell you when I add something new. It is optional, and your Scan answers stay on this page.</p><div class="acts"><a class="btn ghost" href="https://double-u-method.kit.com/blind-spot-scan?utm_source=scan">Join the list</a></div></div>';
     var sup=CONFIG.supportUrl?'<div class="nx"><h3>Did the Scan help?</h3><p>It is free and stays that way. If it showed you something useful, you can donate any amount to me, Russell Moss, the developer, to help with building, testing, and research. I am not a charity, so it is not tax deductible.</p><div class="acts"><a class="btn ghost" href="'+esc(CONFIG.supportUrl)+'">Support the developer</a></div></div>':'';
-    $('next').innerHTML=fit+stay+(S.vet?vet:'')+sup;
+    $('next').innerHTML=fit+stay+list+(S.vet?vet:'')+sup;
     return;
   }
   if(S.stage==='start'){cards.push(kit,fit);}

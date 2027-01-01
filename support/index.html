@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support the Blind Spot Scan</title>
+<meta name="claude:search" content="A short page where people can donate any amount to the developer of a free business scan. It explains what the money pays for (building, testing, research), says plainly that it is not a charity, and offers free ways to help such as sending feedback. Cream paper and deep green look. Also called a tip jar or support page.">
+<meta name="description" content="The Blind Spot Scan is free. If it helped you, you can donate to the developer to help pay for building, testing, and research.">
+<meta name="theme-color" content="#FAF8F3">
+<style>
+@font-face{font-family:"Source Serif 4";font-weight:700;font-display:swap;src:url("../source-serif-4-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url("../source-sans-3-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url("../source-sans-3-latin-600-normal.woff2") format("woff2")}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FAF8F3;color:#1D2A22;font:18px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,8vw,54px)}h2{font-size:clamp(26px,5vw,34px)}h3{font-size:22px}
+p{margin:12px 0 0;max-width:62ch}a{color:#1F6B45}
+:focus-visible{outline:3px solid #E0A33A;outline-offset:3px}
+.b{padding:clamp(30px,6vw,60px) max(5vw,18px)}.b>*{max-width:860px;margin-inline:auto}.b>p{max-width:860px}
+.top{background:#174F34;color:#fff}.top a{color:#CDEBD9}.top p{font-size:20px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px}
+.pay{background:#fff;color:#1D2A22;border-radius:16px;padding:22px;margin-top:26px!important}
+.pay p:first-child{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 28px;border-radius:99px;background:#1F6B45;color:#fff;font-weight:600;font-size:19px;text-decoration:none;margin-top:14px}
+.top a.btn{color:#fff}.btn.g{background:none;color:#1D2A22;border:2px solid #1D2A22;min-height:46px;font-size:17px}
+.sm{font-size:16px;color:#4d5a51}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:24px}
+.three div{border-top:3px solid #1F6B45;padding-top:12px}
+.soft{background:#DDEEE3}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="b top"><div>
+<a class="back" href="../">Back to the Blind Spot Scan</a>
+<h1>Help me build the next version</h1>
+<p>I'm Russell Moss, and I develop the Blind Spot Scan. It is free, and it stays free whether or not you give. If it showed you something useful, you can donate any amount to help me keep improving it.</p>
+<div class="pay"><p id="paytext"><b>Donations open soon.</b> Until then, your feedback is the most useful thing you can send me.</p>
+<a class="btn" id="paybtn" href="mailto:hello@doubleumethod.com?subject=Feedback%20on%20the%20Blind%20Spot%20Scan">Send feedback</a>
+<p class="sm" id="paynote">hello@doubleumethod.com</p></div>
+</div></header>
+<main>
+<section class="b"><h2>What your donation helps pay for</h2>
+<div class="three">
+<div><h3>Building</h3><p>New questions, clearer results, and fixes for whatever owners tell me is confusing.</p></div>
+<div><h3>Testing</h3><p>Trying each change on real phones and computers, and with owners, before it goes live.</p></div>
+<div><h3>Research</h3><p>Checking every statistic against its original source, and keeping the AI guidance current.</p></div>
+</div></section>
+<section class="b soft"><h2>Before you give</h2>
+<p>Your donation goes to me as the developer. I am not a charity or a nonprofit, so it is not tax deductible.</p>
+<p>You won't receive a product, a service, or special treatment in return, and the Scan works the same for everyone.</p>
+<p>If you paid the wrong amount or paid by mistake, email <a href="mailto:hello@doubleumethod.com">hello@doubleumethod.com</a>.</p></section>
+<section class="b"><h2>Free ways to help</h2>
+<p>Take the Scan and tell me which blind spot came up highest and where you got stuck. You can also send it to one owner who would use it. Please leave account numbers and customer details out of your email.</p>
+<p><a class="btn g" href="../">Take the free Scan</a></p></section>
+</main>
+<footer class="b sm" style="padding-top:0"><p>Russell Moss, Small Business Blind Spot Advisor, Colorado Springs, Colorado.<br>&copy; 2026 Russell Moss. All rights reserved.</p></footer>
+<script>{
+/* Paste the PayPal payment link here to open donations. While it is empty, the page only asks for feedback. */
+const PAYPAL_LINK='https://www.paypal.com/ncp/payment/3DNU7WYMW2VU8';
+if(PAYPAL_LINK.startsWith('https://')){
+  document.getElementById('paytext').innerHTML='<b>You choose the amount.</b> PayPal handles the payment, and you see the total before you confirm.';
+  const b=document.getElementById('paybtn');b.href=PAYPAL_LINK;b.textContent='Donate with PayPal';b.target='_blank';b.rel='noopener';
+  document.getElementById('paynote').textContent='This opens PayPal in a new tab.';
+}
+}</script>
+</body>
+</html>
